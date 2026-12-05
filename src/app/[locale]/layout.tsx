@@ -17,6 +17,7 @@ import {
   siteKeywords,
 } from "@/lib/seo";
 import { authorName, site, siteCopy } from "@/lib/site";
+import { Analytics } from "@vercel/analytics/next";
 import { RootProvider } from "fumadocs-ui/provider/next";
 import type { Metadata, Viewport } from "next";
 import { NextIntlClientProvider } from "next-intl";
@@ -115,6 +116,7 @@ export default async function LocaleLayout({
             </TooltipProvider>
           </DirectionProvider>
         </NextIntlClientProvider>
+        <Analytics />
       </body>
     </html>
   );

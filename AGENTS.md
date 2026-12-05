@@ -33,6 +33,7 @@ Next.js 16, React 19, Tailwind CSS 4. Exact versions are in `package.json`.
 | Site compositions | `SpotlightCard`, `SocialLinks`, `ContactButton`, `ProjectCard`, `ProjectLogo`, `BlogList`, `Timeline`, `ExperienceList`, `InlineText`.                                 |
 | Agents            | Markdown pages and `llms.txt` in `src/lib/agents.ts`. `Accept: text/markdown` in `src/proxy.ts`.                                     |
 | Share images      | Takumi (`takumi-js`), routes under `src/app/og`, URLs from `ogImage` in `src/lib/seo.ts`.                                            |
+| Analytics         | Vercel Web Analytics: `<Analytics />` from `@vercel/analytics/next` in `src/app/[locale]/layout.tsx`. `src/proxy.ts` skips `/_vercel`. |
 | Buttons           | Pointer cursor is the base rule in `src/app/global.css`. Leave it in place.                                                          |
 
 ## Commands
