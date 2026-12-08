@@ -30,9 +30,9 @@ export default async function HomePage(props: PageProps<"/[locale]">) {
     <main id="main" className="flex flex-1 flex-col">
       <JsonLd data={profilePageJsonLd(locale)} />
       <Hero />
-      <WorkSection />
       <AboutSection />
       <JourneySection />
+      <WorkSection />
       <WritingSection posts={postsIn(locale).slice(0, latestPostCount)} />
       <ContactSection />
     </main>

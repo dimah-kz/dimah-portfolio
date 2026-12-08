@@ -10,7 +10,7 @@ The sample content is [dimah](https://github.com/dimah-kz), deployed at [dimah.d
 
 ## Features
 
-- **Home page**: a hero under a glass header (your name, tagline, title, intro, and main contact), your projects with the main one on a card of its own, an About section with your skills, a timeline of how you got here, experience, the latest posts, and contact. A section with no content is hidden.
+- **Home page**: a hero under a glass header (your name, tagline, title, intro, and main contact), an About section with your skills, a timeline of how you got here, your projects with the main one on a card of its own, the latest posts, and contact. A section with no content is hidden.
 - **Projects** as a content collection: one YAML file per project, with a logo, status, highlights, stack, and links to its live site and source.
 - **Experience** as a content collection: one YAML file per role.
 - **Blog**: a quiet list of posts, tags, reading time, newer and older links, a floating table of contents, and an RSS feed.
