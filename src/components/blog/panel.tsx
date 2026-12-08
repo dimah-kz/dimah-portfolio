@@ -1,5 +1,5 @@
 "use client";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/toast";
 import { cn } from "cn";
 import { ChevronDownIcon, ListIcon, Share2Icon } from "lucide-react";
@@ -58,10 +58,7 @@ export function BlogPanel() {
       <div className="flex flex-row gap-1">
         {items.length > 0 ? (
           <CollapsibleTrigger
-            className={cn(
-              buttonVariants({ variant: "ghost", size: "lg" }),
-              "min-w-0",
-            )}
+            render={<Button variant="ghost" size="lg" className="min-w-0" />}
           >
             <ListIcon data-icon="inline-start" />
             <span className="truncate">{t("toc")}</span>
@@ -71,17 +68,15 @@ export function BlogPanel() {
             />
           </CollapsibleTrigger>
         ) : null}
-        <button
-          type="button"
-          className={cn(
-            buttonVariants({ variant: "ghost", size: "lg" }),
-            "ms-auto text-muted-foreground",
-          )}
+        <Button
+          variant="ghost"
+          size="lg"
+          className="ms-auto text-muted-foreground"
           onClick={onShare}
         >
           <Share2Icon data-icon="inline-start" />
           {t("share")}
-        </button>
+        </Button>
       </div>
     </Collapsible>
   );

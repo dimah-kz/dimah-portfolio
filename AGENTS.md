@@ -17,50 +17,54 @@ This site is built with [Fumadocs](https://fumadocs.dev) and [next-intl](https:/
 
 Next.js 16, React 19, Tailwind CSS 4. Exact versions are in `package.json`.
 
-| Concern           | Use                                                                                                                                  |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Content           | Fumadocs MDX collections (`fumadocs-mdx`, `fumadocs-core`). Header and providers are `fumadocs-ui`, resolved to `@fumadocs/base-ui`. |
-| UI primitives     | shadcn/ui in `src/components/ui`, and nothing else there. Style `base-mira`, library Base UI (`@base-ui/react`), not Radix.          |
-| Motion & effects  | Magic UI (`@magicui` registry, `motion`) in `src/components/magicui`: `BlurFade`, `MagicCard`.                                       |
-| Icons             | `lucide-react`. Brand icons (GitHub, LinkedIn, X, Telegram) are in `src/components/icons.tsx`.                                       |
-| Class names       | `import { cn } from "cn"`.                                                                                                           |
-| Config            | `site` in `src/lib/site.ts`, typed and documented by `SiteConfig` in `src/lib/site-config.ts`.                                       |
-| Languages         | `src/i18n/locales.ts` is the list. next-intl routing in `src/i18n/routing.ts`, `Link` from `src/i18n/navigation.ts`.               |
-| Direction         | `localeConfig[locale].dir`, set on `<html>`. `components.json` has `"rtl": true`.                                                    |
-| Interface labels  | `messages/<locale>.json`, read with `useTranslations` / `getTranslations`. Dates with `useFormatter().dateTime(date, "date")`.      |
-| Links             | `profiles`, `primaryContact`, `findProfile`, `navLinks`, `headerProfiles` in `src/lib/links.ts`, derived from `site`.                |
-| Page shells       | `SiteLayout`, `Container`, `Section`, `SectionHeader`, `PageHeader` in `src/components/layout`.                           |
-| Site compositions | `SpotlightCard`, `SocialLinks`, `ContactButton`, `ProjectCard`, `ProjectLogo`, `BlogList`, `Timeline`, `ExperienceList`, `InlineText`.                                 |
-| Agents            | Markdown pages and `llms.txt` in `src/lib/agents.ts`. `Accept: text/markdown` in `src/proxy.ts`.                                     |
-| Share images      | Takumi (`takumi-js`), routes under `src/app/og`, URLs from `ogImage` in `src/lib/seo.ts`.                                            |
-| Analytics         | Vercel Web Analytics: `<Analytics />` from `@vercel/analytics/next` in `src/app/[locale]/layout.tsx`. `src/proxy.ts` skips `/_vercel`. |
-| Buttons           | Pointer cursor is the base rule in `src/app/global.css`. Leave it in place.                                                          |
+| Concern           | Use                                                                                                                                           |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Content           | Fumadocs MDX collections (`fumadocs-mdx`, `fumadocs-core`). Header and providers are `fumadocs-ui`, resolved to `@fumadocs/base-ui`.          |
+| UI primitives     | shadcn/ui in `src/components/ui`, and nothing else there. Style `base-mira`, library Base UI (`@base-ui/react`), not Radix.                   |
+| More components   | ReUI (`@reui` registry) in `src/components/reui`: `Timeline` (the home journey), `IconTile` (a project logo's letter fallback).               |
+| First-party       | `src/components/dimah`: `Identity` (an avatar with a name and a line under it), the same file as dimah-starter's.                             |
+| Motion & effects  | Magic UI (`@magicui` registry, `motion`) in `src/components/magicui`: `BlurFade`, `MagicCard`.                                                |
+| Icons             | `lucide-react`. Brand icons (GitHub, LinkedIn, X, Telegram) are in `src/components/icons.tsx`.                                                |
+| Class names       | `import { cn } from "cn"`.                                                                                                                    |
+| Config            | `site` in `src/lib/site.ts`, typed and documented by `SiteConfig` in `src/lib/site-config.ts`.                                                |
+| Languages         | `src/i18n/locales.ts` is the list. next-intl routing in `src/i18n/routing.ts`, `Link` from `src/i18n/navigation.ts`.                          |
+| Direction         | `localeConfig[locale].dir`, set on `<html>`. `components.json` has `"rtl": true`.                                                             |
+| Interface labels  | `messages/<locale>.json`, read with `useTranslations` / `getTranslations`. Dates with `useFormatter().dateTime(date, "date")`.                |
+| Links             | `profiles`, `primaryContact`, `findProfile`, `navLinks`, `headerProfiles` in `src/lib/links.ts`, derived from `site`.                         |
+| Page shells       | `SiteLayout`, `Container`, `Section`, `SectionHeader`, `PageHeader` in `src/components/layout`.                                               |
+| Site compositions | `SpotlightCard`, `SocialLinks`, `ContactButton`, `ProjectCard`, `ProjectLogo`, `BlogList`, `JourneyTimeline`, `ExperienceList`, `InlineText`. |
+| Agents            | Markdown pages and `llms.txt` in `src/lib/agents.ts`. `Accept: text/markdown` in `src/proxy.ts`.                                              |
+| Share images      | Takumi (`takumi-js`), routes under `src/app/og`, URLs from `ogImage` in `src/lib/seo.ts`.                                                     |
+| Analytics         | Vercel Web Analytics: `<Analytics />` from `@vercel/analytics/next` in `src/app/[locale]/layout.tsx`. `src/proxy.ts` skips `/_vercel`.        |
+| Buttons           | Pointer cursor is the base rule in `src/app/global.css`. Leave it in place.                                                                   |
 
 ## Commands
 
-| Task                   | Command                                                                    |
-| ---------------------- | -------------------------------------------------------------------------- |
-| Dev server             | `pnpm dev`                                                                 |
-| Lint                   | `pnpm lint`                                                                |
-| Types                  | `pnpm types:check`                                                         |
-| Unit tests             | `pnpm test` (Vitest, `src/**/*.test.ts`)                                   |
-| Format                 | `pnpm format` (Prettier with the Tailwind plugin)                          |
-| Format check           | `pnpm format:check`                                                        |
-| Production build       | `pnpm build`                                                               |
-| Add a shadcn component | `pnpm dlx shadcn@latest add <name>`                                        |
-| Add a Magic UI item    | `pnpm dlx shadcn@latest add @magicui/<name> --path src/components/magicui` |
-| Search the registries  | `pnpm dlx shadcn@latest search @shadcn -q <query>` (or `@magicui`)         |
+| Task                   | Command                                                                     |
+| ---------------------- | --------------------------------------------------------------------------- |
+| Dev server             | `pnpm dev`                                                                  |
+| Lint                   | `pnpm lint`                                                                 |
+| Types                  | `pnpm types:check`                                                          |
+| Unit tests             | `pnpm test` (Vitest, `src/**/*.test.ts`)                                    |
+| Format                 | `pnpm format` (Prettier with the Tailwind plugin)                           |
+| Format check           | `pnpm format:check`                                                         |
+| Production build       | `pnpm build`                                                                |
+| Add a shadcn component | `pnpm dlx shadcn@latest add <name>`                                         |
+| Add a ReUI item        | `pnpm dlx shadcn@latest add @reui/<name>`                                   |
+| Add a Magic UI item    | `pnpm dlx shadcn@latest add @magicui/<name> --path src/components/magicui`  |
+| Search the registries  | `pnpm dlx shadcn@latest search @shadcn -q <query>` (or `@reui`, `@magicui`) |
 
-Run shadcn from this directory so it reads `components.json`. Do not pass `--base radix`. `src/components/ui` holds shadcn components only, the ones in use, as the CLI writes them; add one when you need it. Magic UI items go in `src/components/magicui`: pass `--path`, or the CLI puts them in `ui`. The Fumadocs CLI writes to `src/components/fumadocs` (`uiDir` in `cli.json`). The site's own components live in `src/components`, outside these folders.
+Run shadcn from this directory so it reads `components.json`. Do not pass `--base radix`. `src/components/ui` holds shadcn components only, the ones in use, as the CLI writes them; add one when you need it. ReUI items go in `src/components/reui` on their own, since the registry names that folder. Magic UI items go in `src/components/magicui`: pass `--path`, or the CLI puts them in `ui`. First-party primitives, such as `Identity`, live in `src/components/dimah` and are edited in place. The Fumadocs CLI writes to `src/components/fumadocs` (`uiDir` in `cli.json`). The site's own components live in `src/components`, outside these folders.
 
 ## Design is shadcn-first
 
 The look of this site comes from shadcn/ui, not from hand-made markup. Before writing UI, go down this list and stop at the first step that fits:
 
-1. **An installed shadcn component.** The list is `src/components/ui`. Use its full composition: `Card` with `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`; `Item` inside `ItemGroup`; `Avatar` with `AvatarFallback`; `Empty` with `EmptyHeader`. Use its variants (`variant="outline"`, `size="lg"`) before classes.
+1. **An installed component.** shadcn in `src/components/ui`, ReUI in `src/components/reui`, and `Identity` in `src/components/dimah` for an avatar with a name and a line under it (the hero, a post's author). Use its full composition: `Card` with `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`; `Item` inside `ItemGroup`; `Avatar` with `AvatarFallback`; `Empty` with `EmptyHeader`. Use its variants (`variant="outline"`, `size="lg"`) before classes.
 2. **A shadcn component that is not installed yet.** Find it with `pnpm dlx shadcn@latest search @shadcn -q <query>` and add it with the CLI. Do not copy component code by hand.
-3. **A Magic UI item** for motion and effects, from the `@magicui` registry (configured in `components.json`). Already installed in `src/components/magicui`: `BlurFade` (entrance when in view), `MagicCard` (spotlight border on project cards, used through `SpotlightCard`). Content must read right without JavaScript: do not add effects that render a placeholder value (a counter starting at 0) in the server HTML. After adding one, read it: swap `@/lib/utils` for `cn`, raw colors (`neutral-*`, `black`, `white`) for tokens, and any hardcoded locale for a prop.
-4. **A small composition in `src/components`** built from the steps above, with tokens and logical properties, such as `SpotlightCard` or `ContactButton`. Only then custom markup.
+3. **A ReUI item** when shadcn has no such component, from the `@reui` registry (configured in `components.json`), such as `Timeline` or `IconTile`. Leave the colors and radius it ships with; style through its props and composition. After adding one, read it: physical `left-*`, `right-*`, and `translate-x-*` become logical properties with an `rtl:` flip, as `Timeline` needed.
+4. **A Magic UI item** for motion and effects, from the `@magicui` registry (configured in `components.json`). Already installed in `src/components/magicui`: `BlurFade` (entrance when in view), `MagicCard` (spotlight border on project cards, used through `SpotlightCard`). Content must read right without JavaScript: do not add effects that render a placeholder value (a counter starting at 0) in the server HTML. After adding one, read it: swap `@/lib/utils` for `cn`, raw colors (`neutral-*`, `black`, `white`) for tokens, and any hardcoded locale for a prop.
+5. **A small composition in `src/components`** built from the steps above, with tokens and logical properties, such as `SpotlightCard` or `ContactButton`. Only then custom markup.
 
 Keep the look calm: no background patterns (grids, dots, rings), one accent (`--brand`), and the soft `bg-wash` light under the glass header as the only backdrop. Above the fold, animate with CSS (`animate-in fade-in blur-in-sm` from tw-animate-css) so content shows before hydration; below it, wrap sections in `BlurFade inView`. Motion follows the visitor's reduced-motion setting through `MotionProvider`.
 

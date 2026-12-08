@@ -1,5 +1,10 @@
+import {
+  Identity,
+  IdentityAvatar,
+  IdentityContent,
+  IdentityTitle,
+} from "@/components/dimah/identity";
 import { ProjectLogo } from "@/components/project-logo";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Empty, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 import {
@@ -9,6 +14,7 @@ import {
   ItemDescription,
   ItemTitle,
 } from "@/components/ui/item";
+import { Separator } from "@/components/ui/separator";
 import { Link } from "@/i18n/navigation";
 import { localizePath } from "@/i18n/paths";
 import { feedPath } from "@/lib/links";
@@ -55,10 +61,10 @@ export function BlogList({
             className="group items-start px-3 py-3.5"
           >
             <ItemContent className="min-w-0 gap-1.5">
-              <span className="flex items-center gap-2">
+              <div className="flex items-center gap-2">
                 <PostMarks tags={post.tags.map((tag) => tag.name)} />
                 <PostMeta post={post} className="text-xs" />
-              </span>
+              </div>
               <ItemTitle className="line-clamp-none text-[0.9375rem] font-medium text-balance">
                 {post.title}
               </ItemTitle>
@@ -102,7 +108,7 @@ function PostMeta({ post, className }: { post: BlogPost; className?: string }) {
   if (!post.date && !post.readingTime) return null;
 
   return (
-    <span
+    <div
       className={cn(
         "flex items-center gap-2 text-muted-foreground tabular-nums",
         className,
@@ -111,12 +117,12 @@ function PostMeta({ post, className }: { post: BlogPost; className?: string }) {
       {post.date ? <BlogDate date={post.date} /> : null}
       {/* A hairline, not a dot: a dot reads as a Persian zero. */}
       {post.date && post.readingTime ? (
-        <span aria-hidden="true" className="h-3 w-px bg-border" />
+        <Separator orientation="vertical" className="h-3" />
       ) : null}
       {post.readingTime ? (
         <span>{t("readingTime", { minutes: post.readingTime })}</span>
       ) : null}
-    </span>
+    </div>
   );
 }
 
@@ -253,26 +259,25 @@ export function BlogByline({ post }: { post: BlogPost }) {
   );
 }
 
+/** An author's avatar and name, linked to their page when they have one. */
 function BlogAuthorLink({ author }: { author: BlogAuthor }) {
-  const content = (
-    <>
-      <Avatar size="sm">
-        {author.image ? <AvatarImage src={author.image} alt="" /> : null}
-        <AvatarFallback>{author.name.slice(0, 1)}</AvatarFallback>
-      </Avatar>
-      <span className="font-medium">{author.name}</span>
-    </>
-  );
-
-  return author.url ? (
-    <a
-      href={author.url}
-      className="inline-flex items-center gap-2 transition-colors hover:text-muted-foreground"
+  return (
+    <Identity
+      className="w-auto"
+      render={
+        author.url ? (
+          <a
+            href={author.url}
+            className="transition-colors hover:text-muted-foreground"
+          />
+        ) : undefined
+      }
     >
-      {content}
-    </a>
-  ) : (
-    <span className="inline-flex items-center gap-2">{content}</span>
+      <IdentityAvatar size="sm" src={author.image} name={author.name} alt="" />
+      <IdentityContent>
+        <IdentityTitle>{author.name}</IdentityTitle>
+      </IdentityContent>
+    </Identity>
   );
 }
 
@@ -354,27 +359,33 @@ function PostNavLink({
   const Arrow = direction === "previous" ? ArrowLeftIcon : ArrowRightIcon;
 
   return (
-    <Link
-      href={post.path}
-      className={cn(
-        "group flex flex-col gap-1.5 rounded-lg border bg-card p-4 transition-colors hover:bg-muted/50",
-        direction === "next" && "sm:items-end sm:text-end",
-        className,
-      )}
+    <Item
+      variant="outline"
+      render={<Link href={post.path} />}
+      className={cn("p-4", className)}
     >
-      <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-        {direction === "previous" ? (
-          <Arrow aria-hidden="true" className="size-3.5 rtl:rotate-180" />
-        ) : null}
-        {label}
-        {direction === "next" ? (
-          <Arrow aria-hidden="true" className="size-3.5 rtl:rotate-180" />
-        ) : null}
-      </span>
-      <span className="font-heading text-sm font-medium text-balance">
-        {post.title}
-      </span>
-    </Link>
+      <ItemContent
+        className={cn("gap-1.5", direction === "next" && "sm:items-end")}
+      >
+        <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+          {direction === "previous" ? (
+            <Arrow aria-hidden="true" className="size-3.5 rtl:rotate-180" />
+          ) : null}
+          {label}
+          {direction === "next" ? (
+            <Arrow aria-hidden="true" className="size-3.5 rtl:rotate-180" />
+          ) : null}
+        </span>
+        <ItemTitle
+          className={cn(
+            "line-clamp-none font-heading text-sm text-balance",
+            direction === "next" && "sm:text-end",
+          )}
+        >
+          {post.title}
+        </ItemTitle>
+      </ItemContent>
+    </Item>
   );
 }
 

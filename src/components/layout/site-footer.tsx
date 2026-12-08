@@ -1,6 +1,7 @@
 import { Container } from "@/components/layout/section";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { SocialLinks } from "@/components/social-links";
+import { Avatar } from "@/components/ui/avatar";
 import { Link } from "@/i18n/navigation";
 import { localizePath } from "@/i18n/paths";
 import { feedPath, llmsPath, navLinks } from "@/lib/links";
@@ -24,14 +25,16 @@ export function SiteFooter() {
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
             <Link href="/" className="shrink-0">
-              <Image
-                src={site.author.avatar}
-                alt={site.name}
-                width={36}
-                height={36}
-                sizes="36px"
-                className="size-9 rounded-full ring-1 ring-border"
-              />
+              <Avatar className="size-9">
+                <Image
+                  src={site.author.avatar}
+                  alt={site.name}
+                  width={36}
+                  height={36}
+                  sizes="36px"
+                  className="size-full rounded-full object-cover"
+                />
+              </Avatar>
             </Link>
             <p className="max-w-xs text-sm text-pretty text-muted-foreground">
               {siteCopy(locale).description}

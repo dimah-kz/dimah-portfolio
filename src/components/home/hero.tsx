@@ -1,7 +1,14 @@
 import { ContactButton } from "@/components/contact-button";
+import {
+  Identity,
+  IdentityAddon,
+  IdentityAvatar,
+  IdentityContent,
+  IdentityDescription,
+  IdentityTitle,
+} from "@/components/dimah/identity";
 import { Container } from "@/components/layout/section";
 import { SocialLinks } from "@/components/social-links";
-import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { heroContact, profiles } from "@/lib/links";
@@ -40,8 +47,8 @@ export function Hero() {
       />
 
       <Container className="flex flex-col gap-8 pt-16 pb-12 sm:pt-24 sm:pb-16">
-        <div className={cn(enter, "flex items-center gap-4")}>
-          <Avatar className="size-14 sm:size-16">
+        <Identity size="lg" className={cn(enter, "gap-4")}>
+          <IdentityAvatar className="size-14 sm:size-16">
             <Image
               src={site.author.avatar}
               alt={name}
@@ -51,23 +58,27 @@ export function Hero() {
               priority
               className="size-full rounded-full object-cover"
             />
-          </Avatar>
-          <div className="flex min-w-0 flex-col gap-0.5">
-            <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-heading text-base font-semibold">
+          </IdentityAvatar>
+          <IdentityContent>
+            <IdentityTitle className="gap-2.5 font-heading font-semibold">
               {name}
               {availability ? (
-                <Badge variant="outline" className="gap-1.5 font-normal">
-                  <span
-                    aria-hidden="true"
-                    className="size-1.5 rounded-full bg-brand"
-                  />
-                  {availability}
-                </Badge>
+                <IdentityAddon>
+                  <Badge variant="outline" className="gap-1.5 font-normal">
+                    <span
+                      aria-hidden="true"
+                      className="size-1.5 rounded-full bg-brand"
+                    />
+                    {availability}
+                  </Badge>
+                </IdentityAddon>
               ) : null}
-            </p>
-            <p className="text-sm text-muted-foreground">{tagline}</p>
-          </div>
-        </div>
+            </IdentityTitle>
+            <IdentityDescription className="text-sm">
+              {tagline}
+            </IdentityDescription>
+          </IdentityContent>
+        </Identity>
 
         <div className="flex flex-col gap-5">
           <h1

@@ -8,7 +8,7 @@ import {
 } from "@/components/layout/section";
 import { ProjectGrid } from "@/components/project-card";
 import { SocialLinks } from "@/components/social-links";
-import { Timeline } from "@/components/timeline";
+import { JourneyTimeline } from "@/components/journey-timeline";
 import { Badge } from "@/components/ui/badge";
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { buttonVariants } from "@/components/ui/button";
@@ -83,7 +83,7 @@ export function JourneySection() {
         <SectionHeader id="journey-title" title={t("journey")} />
       </BlurFade>
       <BlurFade inView delay={0.06}>
-        <Timeline items={journey} />
+        <JourneyTimeline items={journey} />
       </BlurFade>
     </Section>
   );

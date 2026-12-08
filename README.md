@@ -19,11 +19,11 @@ The sample content is [dimah](https://github.com/dimah-kz), deployed at [dimah.d
 - **Share images** for every page in every language, rendered at build time with [Takumi](https://www.npmjs.com/package/takumi-js), which shapes Persian and mixed-direction text.
 - **SEO**: per-page metadata, canonical URLs, `hreflang`, a sitemap with language alternates, and robots. Preview deploys are `noindex`. Baseline security headers are set in `next.config.ts`.
 - **Right-to-left ready**: logical CSS everywhere, so a right-to-left language needs no CSS pass. Persian is set in [Vazirmatn](https://github.com/rastikerdar/vazirmatn), with normal letter-spacing and code kept left to right.
-- **shadcn-first design** on Base UI, with [Magic UI](https://magicui.design) for motion, light and dark themes, and one accent color.
+- **shadcn-first design** on Base UI, with [ReUI](https://reui.io) for the timeline, [Magic UI](https://magicui.design) for motion, light and dark themes, and one accent color.
 
 ## Stack
 
-Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · next-intl · Fumadocs MDX · shadcn/ui (`base-mira`, Base UI) · Magic UI · Takumi · lucide
+Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · next-intl · Fumadocs MDX · shadcn/ui (`base-mira`, Base UI) · ReUI · Magic UI · Takumi · lucide
 
 ## Quick start
 
@@ -184,7 +184,9 @@ src/
     layout/        header slot, footer, page and section shells
     blog/          post list, post page, table of contents panel
     ui/            shadcn/ui components only (CLI-managed)
+    reui/          ReUI components (CLI-managed)
     magicui/       Magic UI components (CLI-managed)
+    dimah/         first-party primitives, such as Identity
   i18n/
     locales.ts     the languages: add or remove one here
     routing.ts     next-intl routing: prefixes, no detection
@@ -218,7 +220,7 @@ src/
 
 CI runs `format:check`, `lint`, `types:check`, `test`, and `build` on every pull request ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
 
-Add a shadcn component with `pnpm dlx shadcn@latest add <name>`, or a Magic UI one with `pnpm dlx shadcn@latest add @magicui/<name> --path src/components/magicui`, from this directory. Coding agents should follow [`AGENTS.md`](AGENTS.md).
+Add a shadcn component with `pnpm dlx shadcn@latest add <name>`, a ReUI one with `pnpm dlx shadcn@latest add @reui/<name>`, or a Magic UI one with `pnpm dlx shadcn@latest add @magicui/<name> --path src/components/magicui`, from this directory. Coding agents should follow [`AGENTS.md`](AGENTS.md).
 
 ## Deploy
 

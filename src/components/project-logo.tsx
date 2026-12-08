@@ -1,10 +1,11 @@
+import { IconTile } from "@/components/reui/icon-tile";
 import type { Project } from "@/lib/projects";
 import { cn } from "cn";
 import Image from "next/image";
 
 /**
  * A project's `logo` in a square slot. A project without one gets its first
- * letter on a muted tile. Size it with `className`, such as `size-10`.
+ * letter on ReUI's `IconTile`. Size it with `className`, such as `size-10`.
  */
 export function ProjectLogo({
   project,
@@ -29,12 +30,14 @@ export function ProjectLogo({
           className="size-full"
         />
       ) : (
-        <span
+        <IconTile
           aria-hidden="true"
-          className="flex size-full items-center justify-center rounded-[22%] border bg-muted font-heading text-[0.6em] font-semibold text-muted-foreground uppercase"
+          className="size-full font-heading text-[0.6em] font-semibold uppercase"
         >
-          {project.name.slice(0, 1)}
-        </span>
+          <span className="text-muted-foreground">
+            {project.name.slice(0, 1)}
+          </span>
+        </IconTile>
       )}
     </span>
   );

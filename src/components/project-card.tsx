@@ -34,7 +34,7 @@ function ExternalLink({
       target="_blank"
       rel="noreferrer"
       aria-label={label}
-      className={cn(buttonVariants({ variant }), "h-8 px-2.5 text-xs")}
+      className={buttonVariants({ variant, size: "lg" })}
     >
       {children}
     </a>
