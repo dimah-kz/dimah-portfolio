@@ -10,7 +10,7 @@ import { ProjectGrid } from "@/components/project-card";
 import { SocialLinks } from "@/components/social-links";
 import { Timeline } from "@/components/timeline";
 import { Badge } from "@/components/ui/badge";
-import { BlurFade } from "@/components/ui/blur-fade";
+import { BlurFade } from "@/components/magicui/blur-fade";
 import { buttonVariants } from "@/components/ui/button";
 import {
   Card,

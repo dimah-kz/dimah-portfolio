@@ -20,8 +20,8 @@ Next.js 16, React 19, Tailwind CSS 4. Exact versions are in `package.json`.
 | Concern           | Use                                                                                                                                  |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | Content           | Fumadocs MDX collections (`fumadocs-mdx`, `fumadocs-core`). Header and providers are `fumadocs-ui`, resolved to `@fumadocs/base-ui`. |
-| UI primitives     | shadcn/ui in `src/components/ui`. Style `base-mira`, library Base UI (`@base-ui/react`), not Radix.                                  |
-| Motion & effects  | Magic UI (`@magicui` registry, `motion`): `BlurFade`, `MagicCard`.                                              |
+| UI primitives     | shadcn/ui in `src/components/ui`, and nothing else there. Style `base-mira`, library Base UI (`@base-ui/react`), not Radix.          |
+| Motion & effects  | Magic UI (`@magicui` registry, `motion`) in `src/components/magicui`: `BlurFade`, `MagicCard`.                                       |
 | Icons             | `lucide-react`. Brand icons (GitHub, LinkedIn, X, Telegram) are in `src/components/icons.tsx`.                                       |
 | Class names       | `import { cn } from "cn"`.                                                                                                           |
 | Config            | `site` in `src/lib/site.ts`, typed and documented by `SiteConfig` in `src/lib/site-config.ts`.                                       |
@@ -38,20 +38,20 @@ Next.js 16, React 19, Tailwind CSS 4. Exact versions are in `package.json`.
 
 ## Commands
 
-| Task                   | Command                                                            |
-| ---------------------- | ------------------------------------------------------------------ |
-| Dev server             | `pnpm dev`                                                         |
-| Lint                   | `pnpm lint`                                                        |
-| Types                  | `pnpm types:check`                                                 |
-| Unit tests             | `pnpm test` (Vitest, `src/**/*.test.ts`)                           |
-| Format                 | `pnpm format` (Prettier with the Tailwind plugin)                  |
-| Format check           | `pnpm format:check`                                                |
-| Production build       | `pnpm build`                                                       |
-| Add a shadcn component | `pnpm dlx shadcn@latest add <name>`                                |
-| Add a Magic UI item    | `pnpm dlx shadcn@latest add @magicui/<name>`                       |
-| Search the registries  | `pnpm dlx shadcn@latest search @shadcn -q <query>` (or `@magicui`) |
+| Task                   | Command                                                                    |
+| ---------------------- | -------------------------------------------------------------------------- |
+| Dev server             | `pnpm dev`                                                                 |
+| Lint                   | `pnpm lint`                                                                |
+| Types                  | `pnpm types:check`                                                         |
+| Unit tests             | `pnpm test` (Vitest, `src/**/*.test.ts`)                                   |
+| Format                 | `pnpm format` (Prettier with the Tailwind plugin)                          |
+| Format check           | `pnpm format:check`                                                        |
+| Production build       | `pnpm build`                                                               |
+| Add a shadcn component | `pnpm dlx shadcn@latest add <name>`                                        |
+| Add a Magic UI item    | `pnpm dlx shadcn@latest add @magicui/<name> --path src/components/magicui` |
+| Search the registries  | `pnpm dlx shadcn@latest search @shadcn -q <query>` (or `@magicui`)         |
 
-Run shadcn from this directory so it reads `components.json`. Do not pass `--base radix`. `src/components/ui` holds only the components in use; add one when you need it.
+Run shadcn from this directory so it reads `components.json`. Do not pass `--base radix`. `src/components/ui` holds shadcn components only, the ones in use, as the CLI writes them; add one when you need it. Magic UI items go in `src/components/magicui`: pass `--path`, or the CLI puts them in `ui`. The Fumadocs CLI writes to `src/components/fumadocs` (`uiDir` in `cli.json`). The site's own components live in `src/components`, outside these folders.
 
 ## Design is shadcn-first
 
@@ -59,7 +59,7 @@ The look of this site comes from shadcn/ui, not from hand-made markup. Before wr
 
 1. **An installed shadcn component.** The list is `src/components/ui`. Use its full composition: `Card` with `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`; `Item` inside `ItemGroup`; `Avatar` with `AvatarFallback`; `Empty` with `EmptyHeader`. Use its variants (`variant="outline"`, `size="lg"`) before classes.
 2. **A shadcn component that is not installed yet.** Find it with `pnpm dlx shadcn@latest search @shadcn -q <query>` and add it with the CLI. Do not copy component code by hand.
-3. **A Magic UI item** for motion and effects, from the `@magicui` registry (configured in `components.json`). Already installed: `BlurFade` (entrance when in view), `MagicCard` (spotlight border on project cards, used through `SpotlightCard`). Content must read right without JavaScript: do not add effects that render a placeholder value (a counter starting at 0) in the server HTML. After adding one, read it: swap `@/lib/utils` for `cn`, raw colors (`neutral-*`, `black`, `white`) for tokens, and any hardcoded locale for a prop.
+3. **A Magic UI item** for motion and effects, from the `@magicui` registry (configured in `components.json`). Already installed in `src/components/magicui`: `BlurFade` (entrance when in view), `MagicCard` (spotlight border on project cards, used through `SpotlightCard`). Content must read right without JavaScript: do not add effects that render a placeholder value (a counter starting at 0) in the server HTML. After adding one, read it: swap `@/lib/utils` for `cn`, raw colors (`neutral-*`, `black`, `white`) for tokens, and any hardcoded locale for a prop.
 4. **A small composition in `src/components`** built from the steps above, with tokens and logical properties, such as `SpotlightCard` or `ContactButton`. Only then custom markup.
 
 Keep the look calm: no background patterns (grids, dots, rings), one accent (`--brand`), and the soft `bg-wash` light under the glass header as the only backdrop. Above the fold, animate with CSS (`animate-in fade-in blur-in-sm` from tw-animate-css) so content shows before hydration; below it, wrap sections in `BlurFade inView`. Motion follows the visitor's reduced-motion setting through `MotionProvider`.

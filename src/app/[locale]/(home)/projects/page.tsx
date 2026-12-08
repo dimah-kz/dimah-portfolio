@@ -7,7 +7,7 @@ import {
   SectionHeader,
 } from "@/components/layout/section";
 import { ProjectGrid } from "@/components/project-card";
-import { BlurFade } from "@/components/ui/blur-fade";
+import { BlurFade } from "@/components/magicui/blur-fade";
 import { Empty, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 import { getExperience } from "@/lib/experience";
 import { getProjects } from "@/lib/projects";

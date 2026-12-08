@@ -183,7 +183,8 @@ src/
     home/          home page sections
     layout/        header slot, footer, page and section shells
     blog/          post list, post page, table of contents panel
-    ui/            shadcn/ui and Magic UI components (CLI-managed)
+    ui/            shadcn/ui components only (CLI-managed)
+    magicui/       Magic UI components (CLI-managed)
   i18n/
     locales.ts     the languages: add or remove one here
     routing.ts     next-intl routing: prefixes, no detection
@@ -217,7 +218,7 @@ src/
 
 CI runs `format:check`, `lint`, `types:check`, `test`, and `build` on every pull request ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
 
-Add a shadcn component with `pnpm dlx shadcn@latest add <name>`, or a Magic UI one with `pnpm dlx shadcn@latest add @magicui/<name>`, from this directory. Coding agents should follow [`AGENTS.md`](AGENTS.md).
+Add a shadcn component with `pnpm dlx shadcn@latest add <name>`, or a Magic UI one with `pnpm dlx shadcn@latest add @magicui/<name> --path src/components/magicui`, from this directory. Coding agents should follow [`AGENTS.md`](AGENTS.md).
 
 ## Deploy
 
