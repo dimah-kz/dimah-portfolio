@@ -103,5 +103,10 @@
     "title": "Page not found",
     "description": "The page you are looking for was moved, renamed, or never existed.",
     "home": "Back to home"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "description": "This page could not load. Try again, or reload the page.",
+    "retry": "Try again"
   }
 }

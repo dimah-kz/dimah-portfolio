@@ -8,6 +8,7 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const config: NextConfig = {
   reactStrictMode: true,
+  poweredByHeader: false,
   // Partial Prerendering: each page is prerendered to a static shell, and data
   // is cached where it is read, with `"use cache"` and `cacheLife`. Every page
   // of this site is static (`ensureStatic` in `app/[locale]/(home)/layout.tsx`).
@@ -28,12 +29,20 @@ const config: NextConfig = {
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          // Framing is same-origin only: `frame-ancestors` for browsers that
+          // read CSP, `X-Frame-Options` for the rest. No script CSP: it would
+          // need a nonce for Next's inline scripts, which no static page has.
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           {
             key: "Permissions-Policy",
             value:
               "camera=(), microphone=(), geolocation=(), browsing-topics=()",
           },
+          // HTTPS only, for two years. Not in development, which is HTTP.
+          ...(process.env.NODE_ENV === "production"
+            ? [{ key: "Strict-Transport-Security", value: "max-age=63072000" }]
+            : []),
         ],
       },
     ];
