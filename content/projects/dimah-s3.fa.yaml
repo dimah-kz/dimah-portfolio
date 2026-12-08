@@ -1,8 +1,6 @@
----
-# Persian translation of dimah-s3.mdx: only the fields that read differently.
+# Persian translation of dimah-s3.yaml: only the fields that read differently.
 # Fields: `projectTranslationSchema` in src/lib/projects.ts.
 description: >-
   جعبه‌ابزار فول‌استک S3 برای اکوسیستم React. سرور هر آپلود را امضا می‌کند،
   مرورگر فایل را مستقیم به باکت می‌فرستد و کلیدهای دسترسی هیچ‌وقت از بک‌اند
   بیرون نمی‌روند.
----

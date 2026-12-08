@@ -1,4 +1,3 @@
----
 name: dimah-portfolio
 description: >-
   This site, published as an open-source template. A multilingual developer
@@ -10,7 +9,7 @@ links:
   live: https://dimah.dev
   repository: https://github.com/dimah-kz/dimah-portfolio
 highlights:
-  - Content in MDX, settings in one typed config file
+  - Posts in MDX, projects in YAML, settings in one typed config file
   - Any number of languages, with right-to-left support
   - llms.txt and a Markdown version of every page
   - A share image for every page, in every language
@@ -20,4 +19,3 @@ stack:
   - next-intl
   - shadcn/ui
   - Tailwind CSS 4
----

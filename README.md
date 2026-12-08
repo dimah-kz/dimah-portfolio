@@ -11,8 +11,8 @@ The sample content is [dimah](https://github.com/dimah-kz), deployed at [dimah.d
 ## Features
 
 - **Home page**: a hero under a glass header (your name, tagline, title, intro, and main contact), your projects with the main one on a card of its own, an About section with your skills, a timeline of how you got here, experience, the latest posts, and contact. A section with no content is hidden.
-- **Projects** as a content collection: one `.mdx` file per project, with a logo, status, highlights, stack, and links to its live site and source.
-- **Experience** as a content collection: one `.mdx` file per role.
+- **Projects** as a content collection: one YAML file per project, with a logo, status, highlights, stack, and links to its live site and source.
+- **Experience** as a content collection: one YAML file per role.
 - **Blog**: a quiet list of posts, tags, reading time, newer and older links, a floating table of contents, and an RSS feed.
 - **Multilingual** with [next-intl](https://next-intl.dev): English at `/`, Persian at `/fa`, each language indexed on its own with `hreflang`, a flag language switcher next to the theme switch and in the footer, and one file to add or remove a language. See [Languages](#languages).
 - **Readable by AI agents**: `llms.txt`, `llms-full.txt`, a `.md` version of every page, `Accept: text/markdown` content negotiation, and JSON-LD for the person, the projects, and each post. See [For AI agents](#for-ai-agents).
@@ -37,7 +37,7 @@ Then make it yours, in this order:
 1. **Languages.** Keep, remove, or add languages in [`src/i18n/locales.ts`](src/i18n/locales.ts). See [Languages](#languages).
 2. **Config.** Edit [`src/lib/site.ts`](src/lib/site.ts): name, deployed URL, author, profile links, contact, and, once per language, the description, tagline, home page copy, and About section. Each field is described in [`src/lib/site-config.ts`](src/lib/site-config.ts); hover one in your editor.
 3. **Images.** Replace `public/avatar.png` (square), `src/app/icon.png` (512×512), and `src/app/apple-icon.png` (180×180).
-4. **Content.** Replace the samples in `content/projects` and `content/blog`, add your roles to `content/experience`, and put your project logos in `public/logos`. Translations sit next to each file as `<name>.<locale>.mdx`.
+4. **Content.** Replace the samples in `content/projects` and `content/blog`, add your roles to `content/experience`, and put your project logos in `public/logos`. Translations sit next to each file as `<name>.<locale>.yaml` (projects and roles) or `<name>.<locale>.mdx` (posts).
 5. **Deploy.** Set `url` in `site.ts` to your domain, then deploy. On Vercel there is nothing else to configure.
 
 ## Make it yours
@@ -53,9 +53,9 @@ Then make it yours, in this order:
 | The main button in the hero                               | `site.contact.hero` (defaults to `primary`)                        |
 | Contact paragraph, headline, intro, About, timeline       | `site.copy.<locale>`                                               |
 | Skills in the About section                               | `site.skills`                                                      |
-| Projects                                                  | [`content/projects/*.mdx`](content/projects)                       |
+| Projects                                                  | [`content/projects/*.yaml`](content/projects)                      |
 | Project logos                                             | `public/logos/`, referenced by a project's `logo`                  |
-| Work history                                              | [`content/experience/*.mdx`](content/experience)                   |
+| Work history                                              | [`content/experience/*.yaml`](content/experience)                  |
 | Blog posts                                                | [`content/blog/*.mdx`](content/blog)                               |
 | Guest authors                                             | `blogAuthors` in [`src/lib/source.ts`](src/lib/source.ts)          |
 | Interface labels, per language                            | [`messages/<locale>.json`](messages)                               |
@@ -65,8 +65,9 @@ Then make it yours, in this order:
 
 ### A project
 
-```mdx
----
+`content/projects/my-project.yaml`:
+
+```yaml
 name: my-project
 description: One or two sentences, shown on every card.
 logo: /logos/my-project.svg # square image in public/; without it, the first letter is shown
@@ -81,17 +82,17 @@ highlights:
   - What it does well
 stack:
   - Next.js
----
 ```
 
-Fields are validated by `projectSchema` in [`src/lib/projects.ts`](src/lib/projects.ts). Only the frontmatter is used. A logo is drawn on light and dark pages, so give it its own background.
+Fields are validated by `projectSchema` in [`src/lib/projects.ts`](src/lib/projects.ts). A logo is drawn on light and dark pages, so give it its own background.
 
-A translation, `my-project.fa.mdx`, holds only the fields that read differently (`name`, `description`, `highlights`); everything else comes from `my-project.mdx`.
+A translation, `my-project.fa.yaml`, holds only the fields that read differently (`name`, `description`, `highlights`); everything else comes from `my-project.yaml`.
 
 ### A role
 
-```mdx
----
+`content/experience/my-role.yaml`:
+
+```yaml
 role: Senior Frontend Engineer
 company: Example Inc.
 url: https://example.com
@@ -100,10 +101,9 @@ start: 2023-04 # YYYY-MM
 end: 2025-01 # leave out for a current role
 summary: One or two sentences on what you did.
 stack: [TypeScript, React]
----
 ```
 
-Fields are validated by `experienceSchema` in [`src/lib/experience.ts`](src/lib/experience.ts). Current roles come first, then the newest. The section is hidden until the folder has a role. A translation, `<role>.fa.mdx`, holds only `role`, `company`, `location`, or `summary`.
+Fields are validated by `experienceSchema` in [`src/lib/experience.ts`](src/lib/experience.ts). Current roles come first, then the newest. The section is hidden until the folder has a role. A translation, `<role>.fa.yaml`, holds only `role`, `company`, `location`, or `summary`.
 
 ### A blog post
 
@@ -153,9 +153,9 @@ The site ships in English (the default) and Persian. Routing, labels, and format
 2. Add `messages/<code>.json` (start from `en.json`) and a line for it in [`src/i18n/messages.ts`](src/i18n/messages.ts).
 3. Add its copy to `copy` in [`src/lib/site.ts`](src/lib/site.ts).
 4. Add its flag in [`src/i18n/flags.tsx`](src/i18n/flags.tsx), from [`country-flag-icons`](https://www.npmjs.com/package/country-flag-icons).
-5. Optionally, translate content: `<name>.<code>.mdx` next to a project, role, or post. Fumadocs UI labels go in [`src/i18n/fumadocs.ts`](src/i18n/fumadocs.ts).
+5. Optionally, translate content: `<name>.<code>.yaml` next to a project or role, `<name>.<code>.mdx` next to a post. Fumadocs UI labels go in [`src/i18n/fumadocs.ts`](src/i18n/fumadocs.ts).
 
-TypeScript reports any step that is missing, including a key missing from the new messages file. To remove a language, undo the same steps and delete its `.<code>.mdx` files. To change the default language, set `defaultLocale`; its pages take the unprefixed URLs.
+TypeScript reports any step that is missing, including a key missing from the new messages file. To remove a language, undo the same steps and delete its `.<code>.yaml` and `.<code>.mdx` files. To change the default language, set `defaultLocale`; its pages take the unprefixed URLs.
 
 Inter covers Latin and Vazirmatn covers Persian and Arabic. Share images use the same files, in `src/lib/og/fonts`. Another script needs its font in [`src/app/fonts.ts`](src/app/fonts.ts).
 
@@ -221,7 +221,7 @@ Add a shadcn component with `pnpm dlx shadcn@latest add <name>`, or a Magic UI o
 
 ## Deploy
 
-This is a standard Next.js app (Node.js 20.9 or newer) and deploys on Vercel with no extra configuration. Set `url` in [`src/lib/site.ts`](src/lib/site.ts) to your domain first, so canonical URLs, `hreflang`, share images, the sitemap, and `llms.txt` point to it.
+This is a standard Next.js app (Node.js 22.15, 24, or 26 and newer) and deploys on Vercel with no extra configuration. Set `url` in [`src/lib/site.ts`](src/lib/site.ts) to your domain first, so canonical URLs, `hreflang`, share images, the sitemap, and `llms.txt` point to it.
 
 ```bash
 vercel link

@@ -1,4 +1,3 @@
----
 name: dimah-survey
 description: >-
   The backend for SurveyJS. Mount it in your app, on your own database.
@@ -18,4 +17,3 @@ stack:
   - SurveyJS
   - TypeScript
   - React
----

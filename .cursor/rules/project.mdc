@@ -5,7 +5,7 @@ alwaysApply: true
 
 # Portfolio template
 
-- Sample identity is Dimah, from https://github.com/dimah-kz. It lives in `src/lib/site.ts`, typed by `src/lib/site-config.ts`. Projects, roles, and posts live in `content/**/*.mdx`.
+- Sample identity is Dimah, from https://github.com/dimah-kz. It lives in `src/lib/site.ts`, typed by `src/lib/site-config.ts`. Projects and roles live in `content/**/*.yaml`, posts in `content/blog/*.mdx`.
 - Do not invent a biography, employer, location, or metric that is not already in `site.ts` or MDX. `content/experience` is empty on purpose.
 - Interface labels come from `messages/<locale>.json` through next-intl (`useTranslations`, `getTranslations`). Do not hardcode English in a component.
 - Languages are listed in `src/i18n/locales.ts`. Pages live under `src/app/[locale]`; internal links use `Link` from `@/i18n/navigation` with paths without the language.

@@ -66,9 +66,9 @@ Keep the look calm: no background patterns (grids, dots, rings), one accent (`--
 
 ## Rules
 
-1. **Copy is content.** Identity, profile links, and contact live in `src/lib/site.ts`, and the copy about the person (description, tagline, home page, About, and the timeline) lives there once per language in `site.copy`. A link inside that copy, a timeline step, or a role's `summary` is written `[text](https://…)` and rendered by `InlineText`; link a company or product name to its site wherever it appears. Projects are `content/projects/*.mdx`, roles are `content/experience/*.mdx` (shown on `/projects`, under the projects), and posts are `content/blog/*.mdx`, with translations next to them as `<name>.<locale>.mdx`. A component reads those; it does not restate them. Do not add placeholder posts, roles, or project claims that are not true of dimah-kz.
+1. **Copy is content.** Identity, profile links, and contact live in `src/lib/site.ts`, and the copy about the person (description, tagline, home page, About, and the timeline) lives there once per language in `site.copy`. A link inside that copy, a timeline step, or a role's `summary` is written `[text](https://…)` and rendered by `InlineText`; link a company or product name to its site wherever it appears. Projects are `content/projects/*.yaml`, roles are `content/experience/*.yaml` (shown on `/projects`, under the projects), and posts are `content/blog/*.mdx`, with translations next to them as `<name>.<locale>.yaml` or `<name>.<locale>.mdx`. A component reads those; it does not restate them. Do not add placeholder posts, roles, or project claims that are not true of dimah-kz.
 2. **Interface labels are not copy.** Button text, section titles, and aria labels come from `messages/<locale>.json` through `useTranslations` (sync components) or `getTranslations` (async ones, metadata, routes). A new label goes in every messages file; `src/i18n/messages.ts` makes a missing key a type error. Plurals and placeholders use ICU (`{count, plural, ...}`). Do not hardcode English in a component.
-3. **A set of documents is a Fumadocs collection**, then a route or a section. Do not start it as a hardcoded array in a component. The blog is loaded in `src/lib/source.ts` with the languages of `src/i18n/fumadocs.ts` and rendered by `src/app/[locale]/(home)/blog`. Projects (`src/lib/projects.ts`) and experience (`src/lib/experience.ts`) are `doc` collections read for their frontmatter (a `meta` collection does not load in fumadocs-mdx 15.6); a translation file holds only the fields of its translation schema (`localizedEntries`).
+3. **A set of documents is a Fumadocs collection**, then a route or a section. Do not start it as a hardcoded array in a component. The blog is loaded in `src/lib/source.ts` with the languages of `src/i18n/fumadocs.ts` and rendered by `src/app/[locale]/(home)/blog`. Projects (`src/lib/projects.ts`) and experience (`src/lib/experience.ts`) are `meta` collections of YAML files; a translation file holds only the fields of its translation schema (`localizedEntries`). The blog collection sets `async: false`, because every post list shows a reading time from the post's text.
 4. **Empty content hides its UI.** A home section, a nav link, or a button whose content is missing (no roles, no posts, no `resume`, a profile left out of `site.profiles`) renders nothing. A new optional field follows the same rule.
 5. **No person-specific code.** A component never names a platform the person may not use. Read `primaryContact`, `profiles`, and `findProfile()` from `src/lib/links.ts`. A new profile type goes in `ProfileId` in `site-config.ts`, `profileIcons` in `links.ts`, and `t.profiles` and `t.contact.cta` in `i18n.ts`.
 6. **shadcn first.** Follow [Design is shadcn-first](#design-is-shadcn-first). Compose at the call site. `className` on a primitive is for layout and size, not for its colors or radius.
@@ -96,9 +96,9 @@ Keep the look calm: no background patterns (grids, dots, rings), one accent (`--
 | Contact paragraph, headline, intro, About, timeline | `site.copy.<locale>`                                             |
 | Skills in the About section                        | `site.skills`                                                     |
 | Avatar and app icons                               | `public/avatar.png`, `src/app/icon.png`, `src/app/apple-icon.png` |
-| Projects                                           | `content/projects/*.mdx`, fields in `projectSchema`               |
+| Projects                                           | `content/projects/*.yaml`, fields in `projectSchema`              |
 | Project logos                                      | `public/logos/`, referenced by a project's `logo`                 |
-| Work history                                       | `content/experience/*.mdx`, fields in `experienceSchema`          |
+| Work history                                       | `content/experience/*.yaml`, fields in `experienceSchema`         |
 | Blog posts                                         | `content/blog/*.mdx`. Guest authors in `blogAuthors`              |
 | Interface labels                                   | `messages/<locale>.json`                                          |
 | Home page sections                                 | `src/components/home`, composed in `src/app/[locale]/(home)/page.tsx` |
@@ -121,3 +121,11 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

@@ -20,10 +20,10 @@ function parse<T extends z.ZodType>(
 }
 
 /**
- * Frontmatter-only entries with translations next to them.
+ * Data entries with translations next to them.
  *
- * `my-project.mdx` is the default language, with every field. A translation,
- * `my-project.fa.mdx`, holds only the fields that change (validated by
+ * `my-project.yaml` is the default language, with every field. A translation,
+ * `my-project.fa.yaml`, holds only the fields that change (validated by
  * `translation`), and the rest come from the default file.
  *
  * @returns the entries of a language, each with its `slug` (the file name)
@@ -43,7 +43,7 @@ export function localizedEntries<
   const overrides = new Map<string, z.output<Translation>>();
 
   for (const entry of entries) {
-    const name = entry.info.path.replace(/\.mdx?$/, "");
+    const name = entry.info.path.replace(/\.[^./]+$/, "");
     const dot = name.lastIndexOf(".");
     const suffix = dot === -1 ? undefined : name.slice(dot + 1);
 

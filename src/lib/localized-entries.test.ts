@@ -16,13 +16,13 @@ function entry(path: string, data: Record<string, unknown>) {
 describe("localizedEntries", () => {
   const read = localizedEntries(
     [
-      entry("starter.mdx", {
+      entry("starter.yaml", {
         name: "starter",
         description: "A starter.",
         order: 1,
       }),
-      entry("starter.fa.mdx", { description: "یک استارتر." }),
-      entry("toolkit.mdx", { name: "toolkit", description: "A toolkit." }),
+      entry("starter.fa.yaml", { description: "یک استارتر." }),
+      entry("toolkit.yaml", { name: "toolkit", description: "A toolkit." }),
     ],
     { base, translation, dir: "content/projects" },
   );
@@ -54,11 +54,11 @@ describe("localizedEntries", () => {
 
   it("names the file in a validation error", () => {
     expect(() =>
-      localizedEntries([entry("broken.mdx", { name: "broken" })], {
+      localizedEntries([entry("broken.yaml", { name: "broken" })], {
         base,
         translation,
         dir: "content/projects",
       }),
-    ).toThrow("content/projects/broken.mdx: description");
+    ).toThrow("content/projects/broken.yaml: description");
   });
 });

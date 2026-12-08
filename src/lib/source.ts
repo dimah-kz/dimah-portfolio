@@ -15,10 +15,10 @@ const blog = defineCollections({
   type: "doc",
   dir: "content/blog",
   schema: blogPageSchema,
-  postprocess: {
-    // The Markdown of each post, for `/blog/<slug>.md` and `llms-full.txt`.
-    includeProcessedMarkdown: true,
-  },
+  // Load every post up front: each list shows its reading time, which comes
+  // from the text (`structuredData`). The processed Markdown of a post, for
+  // `/blog/<slug>.md` and `llms-full.txt`, is included by default.
+  async: false,
 });
 
 /**

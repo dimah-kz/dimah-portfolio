@@ -1,4 +1,3 @@
----
 description: >-
   یک workspace خالی با pnpm و Turborepo. TypeScript، ESLint، Vitest، Prettier و
   CI از قبل تنظیم شده‌اند تا هر وقت معلوم شد چه می‌سازید، اپلیکیشن و پکیج
@@ -8,4 +7,3 @@ highlights:
   - تنظیمات سخت‌گیرانه TypeScript برای کتابخانه‌ها، React و Next.js
   - ساخت اپلیکیشن و پکیج تازه با یک دستور
   - CI برای فرمت، lint، تایپ، تست و build
----

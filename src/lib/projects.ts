@@ -3,7 +3,7 @@ import { defineCollections } from "fumadocs-mdx/macro";
 import { z } from "zod";
 import { localizedEntries } from "./localized-entries";
 
-/** Frontmatter of one `.mdx` file per project in `content/projects`. */
+/** Fields of one `.yaml` file per project in `content/projects`. */
 export const projectSchema = z.object({
   name: z.string(),
   /** One or two sentences. Shown on every card. */
@@ -36,15 +36,14 @@ export const projectSchema = z.object({
   stack: z.array(z.string()).default([]),
 });
 
-/** A translation, `<project>.<locale>.mdx`: only the fields that read differently. */
+/** A translation, `<project>.<locale>.yaml`: only the fields that read differently. */
 export const projectTranslationSchema = projectSchema
   .pick({ name: true, description: true, highlights: true })
   .partial();
 
-// Read for its frontmatter only. (`type: 'meta'` with YAML would fit better,
-// but fumadocs-mdx 15.6 does not load macro meta collections.)
+// Data files, validated by `localizedEntries` with the schema of each language.
 const collection = defineCollections({
-  type: "doc",
+  type: "meta",
   dir: "content/projects",
 });
 

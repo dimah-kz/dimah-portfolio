@@ -1,5 +1,6 @@
 allowBuilds:
-  esbuild: true
   # Pulled in by next-intl for message extraction, which this site does not use.
   "@parcel/watcher": false
   "@swc/core": false
+# Install new releases right away, not after the default one-day wait.
+minimumReleaseAge: 0

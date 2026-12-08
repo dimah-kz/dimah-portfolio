@@ -1,4 +1,3 @@
----
 name: dimah-starter
 description: >-
   A server-first Next.js 16 starter for multi-tenant SaaS. Sign-in,
@@ -22,4 +21,3 @@ stack:
   - Drizzle
   - PostgreSQL
   - oRPC
----

@@ -7,7 +7,7 @@ const month = z
   .string()
   .regex(/^\d{4}-(0[1-9]|1[0-2])$/, "A month as `YYYY-MM`, such as `2024-03`.");
 
-/** Frontmatter of one `.mdx` file per role in `content/experience`. */
+/** Fields of one `.yaml` file per role in `content/experience`. */
 export const experienceSchema = z.object({
   role: z.string(),
   company: z.string(),
@@ -31,14 +31,14 @@ export const experienceSchema = z.object({
   stack: z.array(z.string()).default([]),
 });
 
-/** A translation, `<role>.<locale>.mdx`: only the fields that read differently. */
+/** A translation, `<role>.<locale>.yaml`: only the fields that read differently. */
 export const experienceTranslationSchema = experienceSchema
   .pick({ role: true, company: true, location: true, summary: true })
   .partial();
 
-// Read for its frontmatter only, like `content/projects`.
+// Data files, like `content/projects`.
 const collection = defineCollections({
-  type: "doc",
+  type: "meta",
   dir: "content/experience",
 });
 

@@ -1,4 +1,3 @@
----
 name: dimah-monorepo
 description: >-
   An empty pnpm and Turborepo workspace. TypeScript, ESLint, Vitest, Prettier,
@@ -18,4 +17,3 @@ stack:
   - Turborepo
   - TypeScript
   - Vitest
----

@@ -1,6 +1,5 @@
----
 # One file per role, shown on /projects under the projects. Current roles come first.
-# Fields: `experienceSchema` in src/lib/experience.ts. Only the frontmatter is used.
+# Fields: `experienceSchema` in src/lib/experience.ts.
 role: Head of Engineering
 company: Nothing
 url: https://nothing.pub
@@ -18,4 +17,3 @@ stack:
   - Drizzle
   - PostgreSQL
   - oRPC
----

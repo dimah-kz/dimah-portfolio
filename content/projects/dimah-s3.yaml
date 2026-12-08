@@ -1,6 +1,5 @@
----
 # One file per project, read by the home page and /projects.
-# Fields: `projectSchema` in src/lib/projects.ts. Only the frontmatter is used.
+# Fields: `projectSchema` in src/lib/projects.ts.
 name: dimah-s3
 description: >-
   A full-stack S3 toolkit for the React ecosystem. The server signs each upload,
@@ -21,4 +20,3 @@ stack:
   - React
   - Node.js
   - shadcn/ui
----
