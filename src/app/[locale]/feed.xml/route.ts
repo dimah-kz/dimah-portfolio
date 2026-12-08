@@ -5,8 +5,6 @@ import { authorName, site, siteCopy } from "@/lib/site";
 import { postsIn } from "@/lib/source";
 import { getTranslations } from "next-intl/server";
 
-export const dynamicParams = false;
-
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }

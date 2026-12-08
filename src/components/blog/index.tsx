@@ -32,7 +32,13 @@ import { BlogPanel } from "./panel";
 /* Lists                                                                      */
 /* -------------------------------------------------------------------------- */
 
-/** Posts as rows, newest first: the date, the title, and the description. */
+/**
+ * Posts as rows, newest first: the date, the title, and the description.
+ *
+ * Links to a post or a tag pass `prefetch`: those pages read their slug from
+ * the URL, so the default prefetch (the App Shell shared by a route) leaves
+ * them out. With it, the whole static page is loaded ahead of the click.
+ */
 export function BlogList({
   posts,
   className,
@@ -57,7 +63,7 @@ export function BlogList({
       {posts.map((post) => (
         <li key={post.slug}>
           <Item
-            render={<Link href={post.path} />}
+            render={<Link href={post.path} prefetch />}
             className="group items-start px-3 py-3.5"
           >
             <ItemContent className="min-w-0 gap-1.5">
@@ -141,7 +147,7 @@ export function BlogTagCloud({
         <li key={tag.slug}>
           <Badge
             variant={tag.slug === active ? "default" : "outline"}
-            render={<Link href={tag.path} />}
+            render={<Link href={tag.path} prefetch />}
             className="h-7 gap-1.5 px-2.5 text-xs"
           >
             <TagMark name={tag.name} />
@@ -289,7 +295,7 @@ export function BlogTags({ tags }: { tags: BlogTag[] }) {
     <ul aria-label={t("tags")} className="flex flex-wrap gap-1.5">
       {tags.map((tag) => (
         <li key={tag.slug}>
-          <Badge variant="outline" render={<Link href={tag.path} />}>
+          <Badge variant="outline" render={<Link href={tag.path} prefetch />}>
             <TagMark name={tag.name} />
             {tag.name}
           </Badge>
@@ -361,7 +367,7 @@ function PostNavLink({
   return (
     <Item
       variant="outline"
-      render={<Link href={post.path} />}
+      render={<Link href={post.path} prefetch />}
       className={cn("p-4", className)}
     >
       <ItemContent

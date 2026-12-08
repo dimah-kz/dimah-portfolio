@@ -1,15 +1,14 @@
 import { isLocale, type Locale, locales } from "@/i18n/locales";
 import { OgAvatarArt, OgCard, OgProjectsArt } from "@/lib/og/card";
-import { ogImageResponse } from "@/lib/og/render";
+import { ogImageResponse, renderOgImage } from "@/lib/og/render";
 import { getProjects } from "@/lib/projects";
 import { type OgPage, ogPages } from "@/lib/seo";
 import { siteCopy } from "@/lib/site";
 import { postsIn } from "@/lib/source";
 import { getTranslations } from "next-intl/server";
+import { cacheLife } from "next/cache";
 import { notFound } from "next/navigation";
 import type { ComponentProps } from "react";
-
-export const dynamicParams = false;
 
 type Card = Omit<ComponentProps<typeof OgCard>, "locale">;
 
@@ -58,16 +57,30 @@ async function card(page: OgPage, locale: Locale): Promise<Card> {
   }
 }
 
+function isOgPage(value: string): value is OgPage {
+  return (ogPages as readonly string[]).includes(value);
+}
+
+/** The card of a page, rendered once per page and language. */
+async function pageImage(locale: string, page: string) {
+  "use cache";
+  cacheLife("max");
+
+  if (!isLocale(locale) || !isOgPage(page)) return;
+  return renderOgImage(
+    <OgCard locale={locale} {...await card(page, locale)} />,
+  );
+}
+
 export async function GET(
   _req: Request,
   { params }: RouteContext<"/[locale]/og/pages/[page]/image.png">,
 ) {
   const { locale, page } = await params;
-  if (!isLocale(locale) || !ogPages.includes(page as OgPage)) notFound();
+  const image = await pageImage(locale, page);
+  if (!image) notFound();
 
-  return ogImageResponse(
-    <OgCard locale={locale} {...await card(page as OgPage, locale)} />,
-  );
+  return ogImageResponse(image);
 }
 
 export function generateStaticParams() {

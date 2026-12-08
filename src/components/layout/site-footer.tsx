@@ -8,15 +8,25 @@ import { feedPath, llmsPath, navLinks } from "@/lib/links";
 import { authorName, site, siteCopy } from "@/lib/site";
 import { RssIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import { cacheLife } from "next/cache";
 import Image from "next/image";
 
 const linkClass = "transition-colors hover:text-foreground";
+
+/**
+ * The year of the copyright line. The clock is read once and cached, so pages
+ * stay static; the year changes at most once a year.
+ */
+async function CopyrightYear() {
+  "use cache";
+  cacheLife("max");
+  return new Date().getUTCFullYear();
+}
 
 /** The name and the description, the profiles, then the credits, the pages, and the language switcher. */
 export function SiteFooter() {
   const t = useTranslations();
   const locale = useLocale();
-  const year = new Date().getUTCFullYear();
   const feed = localizePath(feedPath, locale);
 
   return (
@@ -48,7 +58,7 @@ export function SiteFooter() {
 
         <div className="flex flex-col-reverse gap-3 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {year} {authorName(locale)}.
+            © <CopyrightYear /> {authorName(locale)}.
             {site.repository ? (
               <>
                 {" "}

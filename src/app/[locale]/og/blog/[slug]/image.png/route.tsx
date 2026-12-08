@@ -1,21 +1,21 @@
-import { isLocale, locales } from "@/i18n/locales";
+import { defaultLocale, isLocale, locales } from "@/i18n/locales";
 import { findPost } from "@/lib/blog";
 import { OgCard, OgProjectArt } from "@/lib/og/card";
-import { ogImageResponse } from "@/lib/og/render";
+import { ogImageResponse, renderOgImage } from "@/lib/og/render";
 import { projectsForTags } from "@/lib/projects";
 import { postsIn } from "@/lib/source";
+import { nonEmptyParams, placeholderSlug } from "@/lib/static-params";
 import { getFormatter, getTranslations } from "next-intl/server";
+import { cacheLife } from "next/cache";
 import { notFound } from "next/navigation";
 
-export const dynamicParams = false;
+/** The card of a post, rendered once per post and language. */
+async function postImage(locale: string, slug: string) {
+  "use cache";
+  cacheLife("max");
 
-export async function GET(
-  _req: Request,
-  { params }: RouteContext<"/[locale]/og/blog/[slug]/image.png">,
-) {
-  const { locale, slug } = await params;
   const found = isLocale(locale) ? findPost(postsIn(locale), slug) : undefined;
-  if (!isLocale(locale) || !found) notFound();
+  if (!isLocale(locale) || !found) return;
 
   const t = await getTranslations({ locale });
   const format = await getFormatter({ locale });
@@ -26,7 +26,7 @@ export async function GET(
     post.tags.map((tag) => tag.name),
   );
 
-  return ogImageResponse(
+  return renderOgImage(
     <OgCard
       locale={locale}
       eyebrow={t("nav.blog")}
@@ -47,8 +47,22 @@ export async function GET(
   );
 }
 
+export async function GET(
+  _req: Request,
+  { params }: RouteContext<"/[locale]/og/blog/[slug]/image.png">,
+) {
+  const { locale, slug } = await params;
+  const image = await postImage(locale, slug);
+  if (!image) notFound();
+
+  return ogImageResponse(image);
+}
+
 export function generateStaticParams() {
-  return locales.flatMap((locale) =>
-    postsIn(locale).map((post) => ({ locale, slug: post.slug })),
+  return nonEmptyParams(
+    locales.flatMap((locale) =>
+      postsIn(locale).map((post) => ({ locale, slug: post.slug })),
+    ),
+    { locale: defaultLocale, slug: placeholderSlug },
   );
 }

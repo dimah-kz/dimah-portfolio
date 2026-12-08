@@ -1,4 +1,3 @@
-import { localeParam } from "@/i18n/params";
 import { JsonLd } from "@/components/json-ld";
 import { ExperienceList } from "@/components/experience";
 import {
@@ -13,13 +12,11 @@ import { getExperience } from "@/lib/experience";
 import { getProjects } from "@/lib/projects";
 import { ogImage, pageMeta, projectsJsonLd } from "@/lib/seo";
 import type { Metadata } from "next";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 
-export async function generateMetadata(
-  props: PageProps<"/[locale]/projects">,
-): Promise<Metadata> {
-  const locale = await localeParam(props.params);
-  const t = await getTranslations({ locale, namespace: "projects" });
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const t = await getTranslations("projects");
 
   return pageMeta(
     locale,
@@ -29,12 +26,8 @@ export async function generateMetadata(
   );
 }
 
-export default async function ProjectsPage(
-  props: PageProps<"/[locale]/projects">,
-) {
-  const locale = await localeParam(props.params);
-  setRequestLocale(locale);
-
+export default async function ProjectsPage() {
+  const locale = await getLocale();
   const t = await getTranslations();
   const projects = getProjects(locale);
   const experience = getExperience(locale);

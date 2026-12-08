@@ -66,14 +66,22 @@ const fonts = [
 ] satisfies RenderOptions["fonts"];
 
 /**
- * Renders a share card to a PNG response. Takumi shapes Persian and
+ * Renders a share card to PNG bytes. Takumi shapes Persian and
  * mixed-direction text correctly, which `next/og` (Satori) does not.
- * The routes are static, so each image renders once, at build.
+ *
+ * Takumi renders on a native thread, which Next counts as uncached work, so
+ * call this from a `"use cache"` function: then each image renders once, at
+ * build, and its route stays static.
  */
-export async function ogImageResponse(element: RenderInput): Promise<Response> {
-  const image = await render(element, { ...ogSize, fonts });
+export async function renderOgImage(
+  element: RenderInput,
+): Promise<Uint8Array<ArrayBuffer>> {
+  return new Uint8Array(await render(element, { ...ogSize, fonts }));
+}
 
-  return new Response(new Uint8Array(image), {
+/** A rendered card as a PNG response. */
+export function ogImageResponse(image: Uint8Array<ArrayBuffer>): Response {
+  return new Response(image, {
     headers: {
       "Content-Type": "image/png",
       "Cache-Control": "public, max-age=0, s-maxage=31536000, must-revalidate",

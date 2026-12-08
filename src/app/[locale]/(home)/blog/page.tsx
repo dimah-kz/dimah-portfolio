@@ -1,4 +1,3 @@
-import { localeParam } from "@/i18n/params";
 import { BlogFeedLink, BlogList, BlogTagCloud } from "@/components/blog";
 import { JsonLd } from "@/components/json-ld";
 import { Container, PageHeader } from "@/components/layout/section";
@@ -7,13 +6,11 @@ import { getTags } from "@/lib/blog";
 import { blogJsonLd, ogImage, pageMeta } from "@/lib/seo";
 import { postsIn } from "@/lib/source";
 import type { Metadata } from "next";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 
-export async function generateMetadata(
-  props: PageProps<"/[locale]/blog">,
-): Promise<Metadata> {
-  const locale = await localeParam(props.params);
-  const t = await getTranslations({ locale, namespace: "blog" });
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const t = await getTranslations("blog");
 
   return pageMeta(
     locale,
@@ -26,12 +23,8 @@ export async function generateMetadata(
   );
 }
 
-export default async function BlogIndexPage(
-  props: PageProps<"/[locale]/blog">,
-) {
-  const locale = await localeParam(props.params);
-  setRequestLocale(locale);
-
+export default async function BlogIndexPage() {
+  const locale = await getLocale();
   const t = await getTranslations("blog");
   const posts = postsIn(locale);
   const tags = getTags(posts);

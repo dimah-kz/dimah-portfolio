@@ -110,9 +110,11 @@ export function getPosts(
     posts.push(post);
   }
 
-  const now = Date.now();
-  return posts.sort(
-    (a, b) => (b.date?.getTime() ?? now) - (a.date?.getTime() ?? now),
+  // An undated post counts as newer than any date. No clock is read, so a
+  // page that lists posts stays static.
+  const time = (post: BlogPost) => post.date?.getTime() ?? Infinity;
+  return posts.sort((a, b) =>
+    time(a) === time(b) ? 0 : time(b) > time(a) ? 1 : -1,
   );
 }
 

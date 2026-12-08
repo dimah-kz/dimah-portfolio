@@ -3,12 +3,10 @@ import { findMarkdownPage, markdownPages } from "@/lib/agents";
 import { markdownHeaders } from "@/lib/markdown-response";
 import { pagePath } from "@/lib/markdown-url";
 
-// Other paths are 404s, never rendered on demand.
-export const dynamicParams = false;
-
 /**
  * The Markdown of one page. Reached through `src/proxy.ts`, as `<page>.md` or
- * with `Accept: text/markdown`.
+ * with `Accept: text/markdown`. Every page is built ahead of time; any other
+ * path is a 404.
  */
 export async function GET(
   _req: Request,

@@ -6,7 +6,6 @@ import { Toaster } from "@/components/ui/toast";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { fumadocsI18n } from "@/i18n/fumadocs";
 import { localeConfig } from "@/i18n/locales";
-import { localeParam } from "@/i18n/params";
 import { routing } from "@/i18n/routing";
 import { findProfile } from "@/lib/links";
 import {
@@ -21,7 +20,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { RootProvider } from "fumadocs-ui/provider/next";
 import type { Metadata, Viewport } from "next";
 import { NextIntlClientProvider } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
+import { getLocale } from "next-intl/server";
 import "../global.css";
 
 const indexable = !isPreviewDeploy();
@@ -35,17 +34,16 @@ export const viewport: Viewport = {
   ],
 };
 
-/** Every language is built ahead of time; any other first segment is a 404. */
-export const dynamicParams = false;
-
+/**
+ * Every language is built ahead of time. Any other first segment is a 404,
+ * from `src/i18n/request.ts`.
+ */
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export async function generateMetadata(
-  props: LayoutProps<"/[locale]">,
-): Promise<Metadata> {
-  const locale = await localeParam(props.params);
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
 
   return {
     ...pageMeta(locale, "/"),
@@ -83,12 +81,9 @@ export async function generateMetadata(
 
 export default async function LocaleLayout({
   children,
-  params,
 }: LayoutProps<"/[locale]">) {
-  const locale = await localeParam(params);
-
-  // Static rendering: tells next-intl the language without reading headers.
-  setRequestLocale(locale);
+  // The `[locale]` segment, through `next/root-params` (see `request.ts`).
+  const locale = await getLocale();
   const { dir } = localeConfig[locale];
 
   return (

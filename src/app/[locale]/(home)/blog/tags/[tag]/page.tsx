@@ -1,24 +1,28 @@
-import { localeParam } from "@/i18n/params";
 import { BlogBackLink, BlogList, BlogTagCloud } from "@/components/blog";
 import { Container, PageHeader } from "@/components/layout/section";
 import { ProjectLogo } from "@/components/project-logo";
-import { locales } from "@/i18n/locales";
+import { isLocale } from "@/i18n/locales";
 import { getTagPosts, getTags } from "@/lib/blog";
 import { projectByTag } from "@/lib/projects";
 import { ogImage, pageMeta } from "@/lib/seo";
 import { postsIn, tagLocales } from "@/lib/source";
+import { nonEmptyParams, placeholderSlug } from "@/lib/static-params";
 import type { Metadata } from "next";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 
-export const dynamicParams = false;
+/**
+ * The tag is read from the URL at the top of the page, so its posts are in
+ * the HTML, readable without JavaScript. Links to a tag prefetch it whole
+ * (`prefetch`), as with posts.
+ */
+export const instant = false;
 
 export default async function BlogTagPage(
   props: PageProps<"/[locale]/blog/tags/[tag]">,
 ) {
   const { tag } = await props.params;
-  const locale = await localeParam(props.params);
-  setRequestLocale(locale);
+  const locale = await getLocale();
 
   const t = await getTranslations("blog");
   const posts = postsIn(locale);
@@ -56,27 +60,31 @@ export default async function BlogTagPage(
   );
 }
 
-/** Each language builds only the tags its posts use. */
+/**
+ * Each language builds only the tags its posts use. Any other tag is a 404,
+ * rendered on first request.
+ */
 export function generateStaticParams({
   params,
 }: {
-  params: { locale: string };
+  params: Awaited<LayoutProps<"/[locale]">["params"]>;
 }) {
-  const locale = locales.find((item) => item === params.locale);
-  return locale
-    ? getTags(postsIn(locale)).map((tag) => ({ tag: tag.slug }))
-    : [];
+  const posts = isLocale(params.locale) ? postsIn(params.locale) : [];
+  return nonEmptyParams(
+    getTags(posts).map((tag) => ({ tag: tag.slug })),
+    { tag: placeholderSlug },
+  );
 }
 
 export async function generateMetadata(
   props: PageProps<"/[locale]/blog/tags/[tag]">,
 ): Promise<Metadata> {
   const { tag } = await props.params;
-  const locale = await localeParam(props.params);
+  const locale = await getLocale();
   const result = getTagPosts(postsIn(locale), tag);
   if (!result) notFound();
 
-  const t = await getTranslations({ locale, namespace: "blog" });
+  const t = await getTranslations("blog");
 
   return pageMeta(
     locale,

@@ -2,8 +2,6 @@ import { isLocale, locales } from "@/i18n/locales";
 import { llmsFullTxt } from "@/lib/agents";
 import { markdownHeaders } from "@/lib/markdown-response";
 
-export const dynamicParams = false;
-
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }

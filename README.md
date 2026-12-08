@@ -17,6 +17,7 @@ The sample content is [dimah](https://github.com/dimah-kz), deployed at [dimah.d
 - **Multilingual** with [next-intl](https://next-intl.dev): English at `/`, Persian at `/fa`, each language indexed on its own with `hreflang`, a flag language switcher next to the theme switch and in the footer, and one file to add or remove a language. See [Languages](#languages).
 - **Readable by AI agents**: `llms.txt`, `llms-full.txt`, a `.md` version of every page, `Accept: text/markdown` content negotiation, and JSON-LD for the person, the projects, and each post. See [For AI agents](#for-ai-agents).
 - **Share images** for every page in every language, rendered at build time with [Takumi](https://www.npmjs.com/package/takumi-js), which shapes Persian and mixed-direction text.
+- **Static by design**: every page is prerendered with Next.js [Cache Components](https://nextjs.org/docs/app/api-reference/config/next-config-js/cacheComponents), and the build fails if a page starts reading per-request data. Links prefetch what they point to, and an unknown URL gets a real `404` in its language.
 - **SEO**: per-page metadata, canonical URLs, `hreflang`, a sitemap with language alternates, and robots. Preview deploys are `noindex`. Baseline security headers are set in `next.config.ts`.
 - **Right-to-left ready**: logical CSS everywhere, so a right-to-left language needs no CSS pass. Persian is set in [Vazirmatn](https://github.com/rastikerdar/vazirmatn), with normal letter-spacing and code kept left to right.
 - **shadcn-first design** on Base UI, with [ReUI](https://reui.io) for the timeline, [Magic UI](https://magicui.design) for motion, light and dark themes, and one accent color.
@@ -190,7 +191,7 @@ src/
   i18n/
     locales.ts     the languages: add or remove one here
     routing.ts     next-intl routing: prefixes, no detection
-    request.ts     next-intl request config: messages and formats
+    request.ts     next-intl request config: the language (next/root-params), messages, formats
     navigation.ts  locale-aware Link and router
     fumadocs.ts    content and Fumadocs UI languages
   lib/

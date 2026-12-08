@@ -11,4 +11,5 @@ alwaysApply: true
 - Languages are listed in `src/i18n/locales.ts`. Pages live under `src/app/[locale]`; internal links use `Link` from `@/i18n/navigation` with paths without the language.
 - Components never name a platform: read `primaryContact`, `profiles`, and `findProfile()` from `src/lib/links.ts`. Empty content hides its UI.
 - Every page has a share image and a Markdown version (`src/lib/agents.ts`).
+- Every page is static (Cache Components, `ensureStatic` in `src/app/[locale]/(home)/layout.tsx`). Pages read the language with `getLocale()` / `useLocale()`, never from `params`; no `setRequestLocale`, `dynamicParams`, `dynamic`, or `revalidate`. Clock reads and native work go in a `"use cache"` function. See AGENTS.md, rule 18.
 - Guide: [AGENTS.md](../../AGENTS.md)

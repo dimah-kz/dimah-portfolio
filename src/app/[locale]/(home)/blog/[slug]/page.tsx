@@ -1,4 +1,3 @@
-import { localeParam } from "@/i18n/params";
 import {
   BlogBackLink,
   BlogBody,
@@ -12,22 +11,27 @@ import {
 } from "@/components/blog";
 import { JsonLd } from "@/components/json-ld";
 import { getMDXComponents } from "@/components/mdx";
-import { locales } from "@/i18n/locales";
+import { isLocale } from "@/i18n/locales";
 import { findPost } from "@/lib/blog";
 import { articleJsonLd, ogImage, pageMeta } from "@/lib/seo";
 import { blogSource, postLocales, postsIn } from "@/lib/source";
+import { nonEmptyParams, placeholderSlug } from "@/lib/static-params";
 import type { Metadata } from "next";
-import { setRequestLocale } from "next-intl/server";
+import { getLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
-export const dynamicParams = false;
+/**
+ * The post is read from the URL at the top of the page, so its whole text is
+ * in the HTML, readable without JavaScript. That leaves no App Shell to share
+ * between posts, so links to a post prefetch it whole (`prefetch`) instead.
+ */
+export const instant = false;
 
 export default async function BlogPostPage(
   props: PageProps<"/[locale]/blog/[slug]">,
 ) {
   const { slug } = await props.params;
-  const locale = await localeParam(props.params);
-  setRequestLocale(locale);
+  const locale = await getLocale();
 
   const page = blogSource.getPage([slug], locale);
   const found = findPost(postsIn(locale), slug);
@@ -62,21 +66,27 @@ export default async function BlogPostPage(
   );
 }
 
-/** Each language builds only the posts written in it. */
+/**
+ * Each language builds only the posts written in it. Any other slug is a 404,
+ * rendered on first request.
+ */
 export function generateStaticParams({
   params,
 }: {
-  params: { locale: string };
+  params: Awaited<LayoutProps<"/[locale]">["params"]>;
 }) {
-  const locale = locales.find((item) => item === params.locale);
-  return locale ? postsIn(locale).map((post) => ({ slug: post.slug })) : [];
+  const posts = isLocale(params.locale) ? postsIn(params.locale) : [];
+  return nonEmptyParams(
+    posts.map((post) => ({ slug: post.slug })),
+    { slug: placeholderSlug },
+  );
 }
 
 export async function generateMetadata(
   props: PageProps<"/[locale]/blog/[slug]">,
 ): Promise<Metadata> {
   const { slug } = await props.params;
-  const locale = await localeParam(props.params);
+  const locale = await getLocale();
   const found = findPost(postsIn(locale), slug);
   if (!found) notFound();
 
